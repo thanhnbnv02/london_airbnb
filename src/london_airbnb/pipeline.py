@@ -6,6 +6,7 @@ feature-only frame with the input's index and row order.
 ``listings_model.parquet``.
 """
 
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -43,7 +44,15 @@ REQUIRED_RAW_COLUMNS = [
     "last_scraped",
 ]
 MODEL_TABLE_FILE = "listings_model.parquet"
+MODEL_TABLE_PATH = Path("data/processed") / MODEL_TABLE_FILE
 AMENITY_VOCAB_FILE = "amenity_vocab.json"
+
+
+def hash_table(table: pd.DataFrame) -> str:
+    """Return a short hash of the table's columns, values and row order."""
+    digest = hashlib.sha256("|".join(table.columns).encode())
+    digest.update(pd.util.hash_pandas_object(table, index=False).to_numpy().tobytes())
+    return digest.hexdigest()[:12]
 
 
 def build_features(raw: pd.DataFrame, amenity_vocab: list[str]) -> pd.DataFrame:

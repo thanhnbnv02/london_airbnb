@@ -1,4 +1,4 @@
-"""Find Comparable Listings: the one definition shared by label cleaning, the kNN model and explanations.
+"""Find Comparable Listings: the one definition shared by label cleaning, the kNN benchmark and explanations.
 
 A Comparable Listing of a listing has the same room type, bedrooms within ±1,
 guests within ±2 and a different host. The nearest ``MAX_COMPARABLES`` within
@@ -30,30 +30,46 @@ REQUIRED_COLUMNS = [
 ]
 
 
-def find_comparables(frame: pd.DataFrame) -> list[np.ndarray]:
+def find_comparables(
+    frame: pd.DataFrame, pool: pd.DataFrame | None = None
+) -> list[np.ndarray]:
     """Return, for each row of ``frame``, the positions of its Comparable Listings, nearest first.
 
-    Positions index into ``frame`` (use ``frame.iloc``). Distance ties are broken
-    by listing ``id``, so the result does not depend on row order. A row with
-    missing bedrooms or guests has no comparables.
+    Comparables are drawn from ``pool``, or from ``frame`` itself when no pool
+    is given, and positions index into that frame (use ``.iloc``). Distance ties
+    are broken by listing ``id``, so the result does not depend on row order. A
+    row with missing bedrooms or guests has no comparables.
     """
+    _validate_listings(frame)
+    query = _ListingArrays(frame)
+    if pool is None:
+        market = query
+    else:
+        _validate_listings(pool)
+        market = _ListingArrays(pool)
+
+    comparables = [np.empty(0, dtype=np.intp) for _ in range(len(frame))]
+    for (room_type, bedrooms), query_positions in _group_positions(query):
+        candidates = np.flatnonzero(
+            (market.room_type == room_type)
+            & (np.abs(market.bedrooms - bedrooms) <= BEDROOM_WINDOW)
+        )
+        if len(candidates) == 0:
+            continue
+        tree = BallTree(market.radians[candidates], metric="haversine")
+        for position in query_positions:
+            comparables[position] = _find_for_listing(
+                position, query, candidates, tree, market
+            )
+    return comparables
+
+
+def _validate_listings(frame: pd.DataFrame) -> None:
     missing = sorted(set(REQUIRED_COLUMNS) - set(frame.columns))
     if missing:
         raise ValueError(f"missing columns for comparables: {missing}")
     if frame["id"].isna().any() or frame["id"].duplicated().any():
         raise ValueError("id values must be present and unique")
-
-    listing = _ListingArrays(frame)
-    comparables = [np.empty(0, dtype=np.intp) for _ in range(len(frame))]
-    for (room_type, bedrooms), query_positions in _group_positions(listing):
-        pool = np.flatnonzero(
-            (listing.room_type == room_type)
-            & (np.abs(listing.bedrooms - bedrooms) <= BEDROOM_WINDOW)
-        )
-        tree = BallTree(listing.radians[pool], metric="haversine")
-        for position in query_positions:
-            comparables[position] = _find_for_listing(position, pool, tree, listing)
-    return comparables
 
 
 class _ListingArrays:
@@ -85,12 +101,15 @@ def _group_positions(
 
 
 def _is_comparable(
-    position: int, candidates: np.ndarray, listing: _ListingArrays
+    position: int,
+    query: _ListingArrays,
+    candidates: np.ndarray,
+    market: _ListingArrays,
 ) -> np.ndarray:
     """Mask the candidates (already same room type and bedrooms ±1) that are comparable."""
     return (
-        np.abs(listing.guests[candidates] - listing.guests[position]) <= GUEST_WINDOW
-    ) & (listing.host[candidates] != listing.host[position])
+        np.abs(market.guests[candidates] - query.guests[position]) <= GUEST_WINDOW
+    ) & (market.host[candidates] != query.host[position])
 
 
 def _nearest(
@@ -109,30 +128,38 @@ def _nearest(
 
 
 def _find_for_listing(
-    position: int, pool: np.ndarray, tree: BallTree, listing: _ListingArrays
+    position: int,
+    query: _ListingArrays,
+    pool: np.ndarray,
+    tree: BallTree,
+    market: _ListingArrays,
 ) -> np.ndarray:
-    nearby, _ = _comparables_within_radius(position, pool, tree, listing)
+    nearby = _comparables_within_radius(position, query, pool, tree, market)
     if len(nearby) >= MIN_COMPARABLES:
         return nearby
 
     # Too few nearby: widen to the same borough (keeping any nearby ones).
-    candidates = pool[_is_comparable(position, pool, listing)]
+    candidates = pool[_is_comparable(position, query, pool, market)]
     distances = haversine_km(
-        listing.lat[candidates],
-        listing.lon[candidates],
-        listing.lat[position],
-        listing.lon[position],
+        market.lat[candidates],
+        market.lon[candidates],
+        query.lat[position],
+        query.lon[position],
     )
-    in_reach = (listing.borough[candidates] == listing.borough[position]) | (
+    in_reach = (market.borough[candidates] == query.borough[position]) | (
         distances <= RADIUS_KM
     )
-    return _nearest(candidates[in_reach], distances[in_reach], listing)[0]
+    return _nearest(candidates[in_reach], distances[in_reach], market)[0]
 
 
 def _comparables_within_radius(
-    position: int, pool: np.ndarray, tree: BallTree, listing: _ListingArrays
-) -> tuple[np.ndarray, np.ndarray]:
-    """Return the nearest comparables (distinct hosts) within the radius, with distances.
+    position: int,
+    query: _ListingArrays,
+    pool: np.ndarray,
+    tree: BallTree,
+    market: _ListingArrays,
+) -> np.ndarray:
+    """Return the nearest comparables (distinct hosts) within the radius.
 
     Queries the k nearest pool members, doubling k until either the search has
     passed the radius or ``MAX_COMPARABLES`` are found and the k-th queried
@@ -141,18 +168,18 @@ def _comparables_within_radius(
     k = min(_INITIAL_K, len(pool))
     while True:
         radian_distances, indices = tree.query(
-            listing.radians[position : position + 1], k=k
+            query.radians[position : position + 1], k=k
         )
         candidates = pool[indices[0]]
         distances = radian_distances[0] * EARTH_RADIUS_KM
-        keep = _is_comparable(position, candidates, listing) & (distances <= RADIUS_KM)
-        nearest, nearest_distances = _nearest(
-            candidates[keep], distances[keep], listing
+        keep = _is_comparable(position, query, candidates, market) & (
+            distances <= RADIUS_KM
         )
+        nearest, nearest_distances = _nearest(candidates[keep], distances[keep], market)
         searched_all = k == len(pool) or distances[-1] > RADIUS_KM
         is_full = (
             len(nearest) == MAX_COMPARABLES and distances[-1] > nearest_distances[-1]
         )
         if searched_all or is_full:
-            return nearest, nearest_distances
+            return nearest
         k = min(2 * k, len(pool))

@@ -1,0 +1,12 @@
+# An allowlist: only what the API needs enters the image.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!.python-version
+!src
+!api
+!models
+# The market a new listing is compared with. The rest of data/ stays out.
+!data/processed/listings_model.parquet
+**/__pycache__

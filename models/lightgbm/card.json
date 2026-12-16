@@ -1,0 +1,128 @@
+{
+  "kind": "lightgbm",
+  "model_version": "lightgbm@02a7ef9d",
+  "table_hash": "3850794b2905",
+  "trained_on": {
+    "split": "dev",
+    "rows": 45347
+  },
+  "params": {
+    "learning_rate": 0.024818164242668563,
+    "num_leaves": 48,
+    "min_child_samples": 5,
+    "subsample": 0.853035881441261,
+    "colsample_bytree": 0.5481983213790799,
+    "reg_lambda": 0.1976239183685033,
+    "n_estimators": 1414
+  },
+  "dev_cv_log_mae": 0.2435492080469877,
+  "holdout": {
+    "verified_rows": 11463,
+    "within_20_pct": 51.40888074675042,
+    "mdape_pct": 19.252149446895714,
+    "mae_gbp": 56.67333113842904,
+    "median_error_gbp": 30.763768482449336
+  },
+  "holdout_unverified": {
+    "rows": 66,
+    "within_20_pct": 25.757575757575758,
+    "mdape_pct": 39.118252332777445,
+    "mae_gbp": 366.1829620639814,
+    "median_error_gbp": 77.02897179404775
+  },
+  "form_amenities": {
+    "amenity__dishwasher": [
+      "amenity__dishwasher"
+    ],
+    "amenity__air_conditioning": [
+      "amenity__air_conditioning"
+    ],
+    "amenity__lock_on_bedroom_door": [
+      "amenity__lock_on_bedroom_door"
+    ],
+    "amenity__wine_glasses": [
+      "amenity__wine_glasses"
+    ],
+    "amenity__elevator": [
+      "amenity__elevator"
+    ],
+    "amenity__tv": [
+      "amenity__tv"
+    ],
+    "amenity__safe": [
+      "amenity__safe"
+    ],
+    "amenity__microwave": [
+      "amenity__microwave"
+    ],
+    "amenity__outdoor_furniture": [
+      "amenity__outdoor_furniture"
+    ],
+    "amenity__dedicated_workspace": [
+      "amenity__dedicated_workspace"
+    ],
+    "amenity__bathtub": [
+      "amenity__bathtub"
+    ],
+    "amenity__outdoor_dining_area": [
+      "amenity__outdoor_dining_area"
+    ],
+    "amenity__books_and_reading_material": [
+      "amenity__books_and_reading_material"
+    ],
+    "amenity__hot_water_kettle": [
+      "amenity__hot_water_kettle"
+    ],
+    "amenity__conditioner": [
+      "amenity__conditioner"
+    ],
+    "amenity__iron": [
+      "amenity__iron"
+    ],
+    "amenity__hair_dryer": [
+      "amenity__hair_dryer"
+    ],
+    "amenity__pets_allowed": [
+      "amenity__pets_allowed"
+    ],
+    "amenity__dining_table": [
+      "amenity__dining_table"
+    ],
+    "amenity__laundromat_nearby": [
+      "amenity__laundromat_nearby"
+    ],
+    "amenity__exterior_security_cameras_on_property": [
+      "amenity__exterior_security_cameras_on_property"
+    ],
+    "amenity__portable_fans": [
+      "amenity__portable_fans"
+    ],
+    "amenity__crib": [
+      "amenity__crib"
+    ],
+    "amenity__body_soap": [
+      "amenity__body_soap"
+    ],
+    "amenity__extra_pillows_and_blankets": [
+      "amenity__extra_pillows_and_blankets"
+    ],
+    "amenity__dishes_and_silverware": [
+      "amenity__dishes_and_silverware"
+    ],
+    "amenity__free_street_parking": [
+      "amenity__free_street_parking"
+    ],
+    "amenity__dryer": [
+      "amenity__dryer",
+      "amenity__free_dryer_in_unit"
+    ],
+    "amenity__coffee_maker": [
+      "amenity__coffee_maker",
+      "amenity__coffee_maker_nespresso"
+    ],
+    "amenity__patio_or_balcony": [
+      "amenity__patio_or_balcony",
+      "amenity__private_patio_or_balcony"
+    ]
+  }
+}

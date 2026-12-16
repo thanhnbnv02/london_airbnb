@@ -52,6 +52,8 @@ LOCATION_FEATURES = ["latitude", "longitude", "dist_to_centre_km"]
 HOST_FEATURES = ["host_listings_count"]
 # Training-only: fixed to the Reference Stay at inference.
 QUOTE_NUISANCE_FEATURES = ["quote_nights", "lead_days", "is_weekend_checkin"]
+REFERENCE_STAY_NIGHTS = 2
+REFERENCE_STAY_LEAD_DAYS = 14
 NUMERIC_FEATURES = [
     *PROPERTY_FEATURES,
     *LOCATION_FEATURES,
@@ -100,6 +102,15 @@ def model_frame(table: pd.DataFrame) -> pd.DataFrame:
     assert_no_leak(frame)
     frame[numeric_columns] = frame[numeric_columns].astype("Float32").astype("float32")
     return frame
+
+
+def set_reference_stay(table: pd.DataFrame, *, is_weekend: bool) -> pd.DataFrame:
+    """Return ``table`` with every quote feature set to the Reference Stay."""
+    return table.assign(
+        quote_nights=REFERENCE_STAY_NIGHTS,
+        lead_days=REFERENCE_STAY_LEAD_DAYS,
+        is_weekend_checkin=is_weekend,
+    )
 
 
 def make_preprocessor(

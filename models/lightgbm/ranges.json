@@ -1,0 +1,28 @@
+{
+  "model_version": "lightgbm@02a7ef9d",
+  "table_hash": "3850794b2905",
+  "multipliers": {
+    "low_confidence": [
+      0.5623889896827389,
+      2.0070082678712806
+    ],
+    "high_rate": [
+      0.6475647667735895,
+      1.680079180821537
+    ],
+    "ordinary": [
+      0.691192855031938,
+      1.468048692542358
+    ]
+  },
+  "rows": {
+    "low_confidence": 415,
+    "high_rate": 2021,
+    "ordinary": 42911
+  },
+  "coverage_pct": {
+    "low_confidence": 77.83132530120483,
+    "high_rate": 80.00989609104404,
+    "ordinary": 79.9888140570017
+  }
+}
