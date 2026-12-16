@@ -5,7 +5,7 @@ KINDS = dummy segment_median knn ridge random_forest lightgbm xgboost catboost
 FOLDS = 0 1 2 3 4
 
 .PHONY: test format model-table tune tune-all compare amenities train ranges run-api \
-	build-docker-local docker-run build-docker-cloud push-docker deploy-api
+	build-docker-local docker-run setup-cloud build-docker-cloud push-docker deploy-api
 
 test:
 	uv run pytest -q
@@ -59,6 +59,12 @@ build-docker-local:
 docker-run:
 	docker run --rm -p 127.0.0.1:8080:8080 "$(IMAGE_NAME)"
 
+# One-time: turn on the two Google Cloud services the deploy needs, then create the image repository.
+setup-cloud:
+	gcloud services enable artifactregistry.googleapis.com run.googleapis.com --project $(GCP_PROJECT)
+	gcloud artifacts repositories create $(DOCKER_REPO_NAME) \
+		--project $(GCP_PROJECT) --repository-format=docker --location=$(GCP_REGION)
+
 # Cloud Run runs amd64; the Mac is arm64.
 build-docker-cloud:
 	docker build --platform linux/amd64 -t $(GAR_IMAGE):prod .
@@ -69,4 +75,4 @@ push-docker:
 # Public: anyone with the URL can call it. Max instances bounds the cost.
 deploy-api:
 	gcloud run deploy $(CLOUD_RUN_SERVICE) --image $(GAR_IMAGE):prod \
-		--region $(GCP_REGION) --memory 1Gi --allow-unauthenticated --max-instances 2
+		--project $(GCP_PROJECT) --region $(GCP_REGION) --memory 1Gi --allow-unauthenticated --max-instances 2
