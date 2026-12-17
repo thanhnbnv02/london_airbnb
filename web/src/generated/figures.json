@@ -1,0 +1,592 @@
+{
+ "funnel": {
+  "raw": 91954,
+  "room_type": 91545,
+  "priced": 59462,
+  "population": 57354,
+  "table": 56876,
+  "too_high": 467,
+  "too_low": 11,
+  "unverified": 317
+ },
+ "price_floor": 20.0,
+ "ratio_limit": 5.0,
+ "blocking_example": {
+  "room_type": "Private room",
+  "price": 75000,
+  "comparables": [
+   107,
+   109,
+   126,
+   142,
+   158,
+   165,
+   190,
+   320
+  ],
+  "ratio": 500
+ },
+ "ratio_histogram": [
+  {
+   "low": 0.0,
+   "high": 0.0894,
+   "listings": 1
+  },
+  {
+   "low": 0.0894,
+   "high": 0.109,
+   "listings": 0
+  },
+  {
+   "low": 0.109,
+   "high": 0.134,
+   "listings": 1
+  },
+  {
+   "low": 0.134,
+   "high": 0.164,
+   "listings": 2
+  },
+  {
+   "low": 0.164,
+   "high": 0.2,
+   "listings": 6
+  },
+  {
+   "low": 0.2,
+   "high": 0.245,
+   "listings": 11
+  },
+  {
+   "low": 0.245,
+   "high": 0.299,
+   "listings": 44
+  },
+  {
+   "low": 0.299,
+   "high": 0.366,
+   "listings": 199
+  },
+  {
+   "low": 0.366,
+   "high": 0.447,
+   "listings": 743
+  },
+  {
+   "low": 0.447,
+   "high": 0.547,
+   "listings": 2291
+  },
+  {
+   "low": 0.547,
+   "high": 0.669,
+   "listings": 5234
+  },
+  {
+   "low": 0.669,
+   "high": 0.818,
+   "listings": 8809
+  },
+  {
+   "low": 0.818,
+   "high": 1.0,
+   "listings": 11613
+  },
+  {
+   "low": 1.0,
+   "high": 1.223,
+   "listings": 10909
+  },
+  {
+   "low": 1.223,
+   "high": 1.495,
+   "listings": 7728
+  },
+  {
+   "low": 1.495,
+   "high": 1.829,
+   "listings": 4537
+  },
+  {
+   "low": 1.829,
+   "high": 2.236,
+   "listings": 2272
+  },
+  {
+   "low": 2.236,
+   "high": 2.734,
+   "listings": 1111
+  },
+  {
+   "low": 2.734,
+   "high": 3.344,
+   "listings": 541
+  },
+  {
+   "low": 3.344,
+   "high": 4.089,
+   "listings": 298
+  },
+  {
+   "low": 4.089,
+   "high": 5.0,
+   "listings": 220
+  },
+  {
+   "low": 5.0,
+   "high": 6.114,
+   "listings": 118
+  },
+  {
+   "low": 6.114,
+   "high": 7.477,
+   "listings": 79
+  },
+  {
+   "low": 7.477,
+   "high": 9.143,
+   "listings": 63
+  },
+  {
+   "low": 9.143,
+   "high": 11.18,
+   "listings": 56
+  },
+  {
+   "low": 11.18,
+   "high": null,
+   "listings": 151
+  }
+ ],
+ "borough_medians": [
+  {
+   "borough": "Barking and Dagenham",
+   "median": 126,
+   "listings": 75
+  },
+  {
+   "borough": "Barnet",
+   "median": 130,
+   "listings": 444
+  },
+  {
+   "borough": "Bexley",
+   "median": 106,
+   "listings": 73
+  },
+  {
+   "borough": "Brent",
+   "median": 147,
+   "listings": 445
+  },
+  {
+   "borough": "Bromley",
+   "median": 126,
+   "listings": 155
+  },
+  {
+   "borough": "Camden",
+   "median": 211,
+   "listings": 1319
+  },
+  {
+   "borough": "City of London",
+   "median": 258,
+   "listings": 245
+  },
+  {
+   "borough": "Croydon",
+   "median": 111,
+   "listings": 255
+  },
+  {
+   "borough": "Ealing",
+   "median": 118,
+   "listings": 442
+  },
+  {
+   "borough": "Enfield",
+   "median": 147,
+   "listings": 154
+  },
+  {
+   "borough": "Greenwich",
+   "median": 140,
+   "listings": 233
+  },
+  {
+   "borough": "Hackney",
+   "median": 163,
+   "listings": 921
+  },
+  {
+   "borough": "Hammersmith and Fulham",
+   "median": 174,
+   "listings": 853
+  },
+  {
+   "borough": "Haringey",
+   "median": 138,
+   "listings": 324
+  },
+  {
+   "borough": "Harrow",
+   "median": 128,
+   "listings": 139
+  },
+  {
+   "borough": "Havering",
+   "median": 110,
+   "listings": 77
+  },
+  {
+   "borough": "Hillingdon",
+   "median": 122,
+   "listings": 116
+  },
+  {
+   "borough": "Hounslow",
+   "median": 144,
+   "listings": 227
+  },
+  {
+   "borough": "Islington",
+   "median": 181,
+   "listings": 902
+  },
+  {
+   "borough": "Kensington and Chelsea",
+   "median": 223,
+   "listings": 1690
+  },
+  {
+   "borough": "Kingston upon Thames",
+   "median": 126,
+   "listings": 81
+  },
+  {
+   "borough": "Lambeth",
+   "median": 165,
+   "listings": 666
+  },
+  {
+   "borough": "Lewisham",
+   "median": 135,
+   "listings": 376
+  },
+  {
+   "borough": "Merton",
+   "median": 151,
+   "listings": 216
+  },
+  {
+   "borough": "Newham",
+   "median": 172,
+   "listings": 364
+  },
+  {
+   "borough": "Redbridge",
+   "median": 123,
+   "listings": 125
+  },
+  {
+   "borough": "Richmond upon Thames",
+   "median": 151,
+   "listings": 179
+  },
+  {
+   "borough": "Southwark",
+   "median": 169,
+   "listings": 728
+  },
+  {
+   "borough": "Sutton",
+   "median": 105,
+   "listings": 94
+  },
+  {
+   "borough": "Tower Hamlets",
+   "median": 175,
+   "listings": 997
+  },
+  {
+   "borough": "Waltham Forest",
+   "median": 125,
+   "listings": 257
+  },
+  {
+   "borough": "Wandsworth",
+   "median": 178,
+   "listings": 629
+  },
+  {
+   "borough": "Westminster",
+   "median": 240,
+   "listings": 2882
+  }
+ ],
+ "split": {
+  "dev": {
+   "listings": 45347,
+   "hosts": 22246
+  },
+  "holdout": {
+   "listings": 11529,
+   "hosts": 5562
+  },
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "trials": 100
+ },
+ "leaderboard": [
+  {
+   "kind": "lightgbm",
+   "status": "winner",
+   "within_20_pct": 52.3,
+   "mdape_pct": 18.9,
+   "mae_gbp": 58.6,
+   "gap": 11.2,
+   "gap_low": 10.4,
+   "gap_high": 11.9
+  },
+  {
+   "kind": "xgboost",
+   "status": "tied",
+   "within_20_pct": 52.2,
+   "mdape_pct": 19.0,
+   "mae_gbp": 58.8,
+   "gap": 11.1,
+   "gap_low": 10.3,
+   "gap_high": 11.8
+  },
+  {
+   "kind": "catboost",
+   "status": "tied",
+   "within_20_pct": 52.2,
+   "mdape_pct": 19.0,
+   "mae_gbp": 58.9,
+   "gap": 11.0,
+   "gap_low": 10.3,
+   "gap_high": 11.8
+  },
+  {
+   "kind": "random_forest",
+   "status": "beaten",
+   "within_20_pct": 50.1,
+   "mdape_pct": 19.9,
+   "mae_gbp": 61.5,
+   "gap": 9.0,
+   "gap_low": 8.2,
+   "gap_high": 9.8
+  },
+  {
+   "kind": "ridge",
+   "status": "beaten",
+   "within_20_pct": 46.3,
+   "mdape_pct": 21.8,
+   "mae_gbp": 66.5,
+   "gap": 5.2,
+   "gap_low": 4.5,
+   "gap_high": 6.0
+  },
+  {
+   "kind": "segment_median",
+   "status": "benchmark",
+   "within_20_pct": 41.1,
+   "mdape_pct": 25.0,
+   "mae_gbp": 75.8,
+   "gap": 0.0,
+   "gap_low": 0.0,
+   "gap_high": 0.0
+  },
+  {
+   "kind": "knn",
+   "status": "benchmark",
+   "within_20_pct": 39.4,
+   "mdape_pct": 26.1,
+   "mae_gbp": 76.5,
+   "gap": -1.7,
+   "gap_low": -2.5,
+   "gap_high": -1.0
+  },
+  {
+   "kind": "dummy",
+   "status": "benchmark",
+   "within_20_pct": 21.9,
+   "mdape_pct": 46.6,
+   "mae_gbp": 124.5,
+   "gap": -19.2,
+   "gap_low": -20.3,
+   "gap_high": -18.2
+  }
+ ],
+ "price_bands": [
+  {
+   "label": "under £100",
+   "listings": 11372,
+   "mae_gbp": 18.6,
+   "within_20_pct": 49.1
+  },
+  {
+   "label": "£100–175",
+   "listings": 11312,
+   "mae_gbp": 31.9,
+   "within_20_pct": 53.0
+  },
+  {
+   "label": "£175–280",
+   "listings": 11468,
+   "mae_gbp": 44.2,
+   "within_20_pct": 60.4
+  },
+  {
+   "label": "£280–500",
+   "listings": 7746,
+   "mae_gbp": 80.5,
+   "within_20_pct": 53.2
+  },
+  {
+   "label": "£500+",
+   "listings": 3198,
+   "mae_gbp": 293.6,
+   "within_20_pct": 30.9
+  }
+ ],
+ "bias_pct": {
+  "real": [
+   {
+    "label": "under £100",
+    "listings": 11372,
+    "bias_pct": 15.9
+   },
+   {
+    "label": "£100–175",
+    "listings": 11312,
+    "bias_pct": 6.2
+   },
+   {
+    "label": "£175–280",
+    "listings": 11468,
+    "bias_pct": 0.0
+   },
+   {
+    "label": "£280–500",
+    "listings": 7746,
+    "bias_pct": -11.3
+   },
+   {
+    "label": "£500+",
+    "listings": 3198,
+    "bias_pct": -28.8
+   }
+  ],
+  "predicted": [
+   {
+    "label": "under £100",
+    "listings": 11042,
+    "bias_pct": 2.9
+   },
+   {
+    "label": "£100–175",
+    "listings": 11322,
+    "bias_pct": 2.1
+   },
+   {
+    "label": "£175–280",
+    "listings": 12828,
+    "bias_pct": 1.3
+   },
+   {
+    "label": "£280–500",
+    "listings": 7840,
+    "bias_pct": 0.1
+   },
+   {
+    "label": "£500+",
+    "listings": 2064,
+    "bias_pct": -0.7
+   }
+  ]
+ },
+ "holdout": {
+  "verified_rows": 11463,
+  "within_20_pct": 51.40888074675042,
+  "mdape_pct": 19.252149446895714,
+  "mae_gbp": 56.67333113842904,
+  "median_error_gbp": 30.763768482449336
+ },
+ "model_version": "lightgbm@02a7ef9d",
+ "ranges": {
+  "multipliers": {
+   "low_confidence": [
+    0.5623889896827389,
+    2.0070082678712806
+   ],
+   "high_rate": [
+    0.6475647667735895,
+    1.680079180821537
+   ],
+   "ordinary": [
+    0.691192855031938,
+    1.468048692542358
+   ]
+  },
+  "rows": {
+   "low_confidence": 415,
+   "high_rate": 2021,
+   "ordinary": 42911
+  },
+  "coverage_pct": {
+   "low_confidence": 77.83132530120483,
+   "high_rate": 80.00989609104404,
+   "ordinary": 79.9888140570017
+  }
+ },
+ "recorded": {
+  "holdout_interval_pct": [
+   49.8,
+   52.9
+  ],
+  "holdout_baseline_within_20_pct": 40.7,
+  "same_host_twin_pct": 39,
+  "twin_pairs": 2980,
+  "twins_within_20_pct": 74,
+  "twins_mean_gap_gbp": 32,
+  "within_20_pct_by_size": {
+   "under_6_bedrooms": 52.4,
+   "6_or_more_bedrooms": 37.9
+  },
+  "driver_share_pct": {
+   "Room type": {
+    "london": 100,
+    "comparables": 0
+   },
+   "Bedrooms": {
+    "london": 98,
+    "comparables": 53
+   },
+   "Guests": {
+    "london": 89,
+    "comparables": 67
+   },
+   "Location": {
+    "london": 87,
+    "comparables": 29
+   },
+   "Bathrooms": {
+    "london": 69,
+    "comparables": 64
+   },
+   "Dishwasher": {
+    "london": 30,
+    "comparables": 55
+   }
+  },
+  "all_amenities_within_20_pct": 52.3,
+  "form_amenities_within_20_pct": 51.7,
+  "quantile_model_coverage_pct": 66,
+  "restated_prices_within_20_pct": 46.2,
+  "real_quotes_within_20_pct": 44.7,
+  "price_per_guest_rule_dropped": 741
+ }
+}

@@ -1,0 +1,215 @@
+{
+  "room_types": [
+    "Entire home/apt",
+    "Private room"
+  ],
+  "property_groups": [
+    {
+      "value": "rental_unit",
+      "label": "Rental flat"
+    },
+    {
+      "value": "condo",
+      "label": "Condo"
+    },
+    {
+      "value": "house",
+      "label": "House"
+    },
+    {
+      "value": "serviced_apartment",
+      "label": "Serviced apartment"
+    },
+    {
+      "value": "hotel_like",
+      "label": "Hotel, hostel or B&B"
+    },
+    {
+      "value": "guest_suite",
+      "label": "Guest suite"
+    },
+    {
+      "value": "loft",
+      "label": "Loft"
+    },
+    {
+      "value": "other",
+      "label": "Something else"
+    }
+  ],
+  "limits": {
+    "accommodates": {
+      "min": 1,
+      "max": 16,
+      "step": 1
+    },
+    "bedrooms": {
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "beds": {
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    "bathrooms": {
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "host_listings_count": {
+      "min": 1,
+      "max": null,
+      "step": 1
+    }
+  },
+  "postcode_max_length": 10,
+  "amenity_groups": [
+    {
+      "label": "Kitchen",
+      "amenities": [
+        {
+          "value": "dishwasher",
+          "label": "Dishwasher"
+        },
+        {
+          "value": "microwave",
+          "label": "Microwave"
+        },
+        {
+          "value": "hot_water_kettle",
+          "label": "Kettle"
+        },
+        {
+          "value": "coffee_maker",
+          "label": "Coffee maker"
+        },
+        {
+          "value": "dishes_and_silverware",
+          "label": "Dishes and cutlery"
+        },
+        {
+          "value": "wine_glasses",
+          "label": "Wine glasses"
+        },
+        {
+          "value": "dining_table",
+          "label": "Dining table"
+        }
+      ]
+    },
+    {
+      "label": "Bathroom and laundry",
+      "amenities": [
+        {
+          "value": "bathtub",
+          "label": "Bathtub"
+        },
+        {
+          "value": "hair_dryer",
+          "label": "Hair dryer"
+        },
+        {
+          "value": "conditioner",
+          "label": "Hair conditioner"
+        },
+        {
+          "value": "body_soap",
+          "label": "Body soap"
+        },
+        {
+          "value": "dryer",
+          "label": "Tumble dryer"
+        },
+        {
+          "value": "iron",
+          "label": "Iron"
+        },
+        {
+          "value": "laundromat_nearby",
+          "label": "Launderette nearby"
+        }
+      ]
+    },
+    {
+      "label": "Comfort",
+      "amenities": [
+        {
+          "value": "tv",
+          "label": "TV"
+        },
+        {
+          "value": "dedicated_workspace",
+          "label": "Dedicated workspace"
+        },
+        {
+          "value": "air_conditioning",
+          "label": "Air conditioning"
+        },
+        {
+          "value": "portable_fans",
+          "label": "Portable fans"
+        },
+        {
+          "value": "extra_pillows_and_blankets",
+          "label": "Extra pillows and blankets"
+        },
+        {
+          "value": "crib",
+          "label": "Cot"
+        },
+        {
+          "value": "books_and_reading_material",
+          "label": "Books and reading material"
+        }
+      ]
+    },
+    {
+      "label": "Outside and building",
+      "amenities": [
+        {
+          "value": "patio_or_balcony",
+          "label": "Patio or balcony"
+        },
+        {
+          "value": "outdoor_furniture",
+          "label": "Outdoor furniture"
+        },
+        {
+          "value": "outdoor_dining_area",
+          "label": "Outdoor dining area"
+        },
+        {
+          "value": "elevator",
+          "label": "Lift"
+        },
+        {
+          "value": "free_street_parking",
+          "label": "Free street parking"
+        }
+      ]
+    },
+    {
+      "label": "Safety and rules",
+      "amenities": [
+        {
+          "value": "lock_on_bedroom_door",
+          "label": "Lock on the bedroom door"
+        },
+        {
+          "value": "safe",
+          "label": "Safe"
+        },
+        {
+          "value": "exterior_security_cameras_on_property",
+          "label": "Exterior security cameras"
+        },
+        {
+          "value": "pets_allowed",
+          "label": "Pets allowed"
+        }
+      ]
+    }
+  ]
+}

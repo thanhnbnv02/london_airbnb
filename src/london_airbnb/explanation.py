@@ -318,8 +318,12 @@ async def _ask_until_valid(
             model=model,
             messages=messages,
             max_tokens=MAX_ANSWER_TOKENS,
-            # OpenRouter's own form; it maps the effort onto each provider's setting.
-            extra_body={"reasoning": {"effort": reasoning_effort}},
+            # OpenRouter's own fields. It maps the effort onto each provider's setting, and "zdr"
+            # limits it to providers that don't keep the request: the website promises so (D64).
+            extra_body={
+                "reasoning": {"effort": reasoning_effort},
+                "provider": {"zdr": True},
+            },
         )
         reply = _read_reply(response)
         problems = find_problems(reply, phrases, notes)

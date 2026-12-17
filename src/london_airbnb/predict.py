@@ -51,6 +51,7 @@ NEW_LISTING_ID = -1
 # When data/raw/listings.csv.gz was scraped (18 to 23 September 2026).
 PRICE_MONTH = "September 2026"
 DISTANCE_STEP_M = 50
+Postcode = Annotated[str, Field(min_length=1, max_length=10)]
 
 
 class ListingInput(BaseModel):
@@ -58,7 +59,7 @@ class ListingInput(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    postcode: str = Field(min_length=1, max_length=10)
+    postcode: Postcode
     room_type: Literal[*POPULATION_ROOM_TYPES]
     property_group: Literal[*PROPERTY_GROUP_NAMES]
     accommodates: int = Field(ge=1, le=16, description="Maximum number of guests.")
@@ -182,7 +183,7 @@ def rate_listing(
     """Price a listing at a known location for a weekday and a weekend Reference Stay."""
     if location.borough not in set(served.market["borough"]):
         raise ValueError(f"the model has no borough called {location.borough!r}")
-    row = _build_row(listing, location)
+    row = build_row(listing, location)
     weekday_row, weekend_row = (
         set_reference_stay(row, is_weekend=is_weekend) for is_weekend in (False, True)
     )
@@ -269,7 +270,7 @@ def _describe_quote(nights: int, is_weekend: bool, lead_days: int) -> str:
     )
 
 
-def _build_row(listing: ListingInput, location: Location) -> pd.DataFrame:
+def build_row(listing: ListingInput, location: Location) -> pd.DataFrame:
     """Return the listing as one modelling-table row, without the quote features."""
     distance_km = haversine_km(
         np.array([location.latitude]),

@@ -8,7 +8,8 @@ FOLDS = 0 1 2 3 4
 
 .PHONY: test format model-table tune tune-all compare amenities train ranges \
 	compare-explainers run-api build-docker-local docker-run setup-cloud create-secret \
-	build-docker-cloud push-docker deploy-api
+	build-docker-cloud push-docker deploy-api web-data web-figures run-web test-web build-web-local \
+	docker-run-web check-web build-web-cloud push-web deploy-web
 
 test:
 	uv run pytest -q
@@ -98,3 +99,53 @@ deploy-api:
 	gcloud run deploy $(CLOUD_RUN_SERVICE) --image $(GAR_IMAGE):prod \
 		--project $(GCP_PROJECT) --region $(GCP_REGION) --memory 1Gi --allow-unauthenticated --max-instances 2 \
 		--set-secrets OPENROUTER_API_KEY=openrouter-api-key:latest
+
+# ---- Website (web/): nginx serves it and forwards /api to the API ----
+WEB_IMAGE_NAME ?= london-airbnb-web
+WEB_SERVICE ?= london-airbnb-web
+GAR_WEB_IMAGE = $(GCP_REGION)-docker.pkg.dev/$(GCP_PROJECT)/$(DOCKER_REPO_NAME)/$(WEB_IMAGE_NAME)
+# Where docker-run-web forwards /api: the local API (make run-api) by default, or the cloud URL.
+WEB_API_URL ?= http://host.docker.internal:8000
+WEB_URL ?= http://localhost:8081
+
+# Write the form's options, limits and labels from the Python code into web/src/generated/.
+web-data:
+	uv run python -m london_airbnb.web_data
+
+# Recompute the numbers of "How it works" and "Our methodology", after retraining or new cleaning.
+web-figures:
+	uv run python -m london_airbnb.web_figures
+
+# On :5173, with /api forwarded to run-api on :8000.
+run-web:
+	cd web && npm install && npm run dev
+
+test-web:
+	cd web && npm install && npm test
+
+build-web-local:
+	docker build -t "$(WEB_IMAGE_NAME)" web/
+
+docker-run-web:
+	docker run --rm -p 127.0.0.1:8081:8080 -e API_URL=$(WEB_API_URL) "$(WEB_IMAGE_NAME)"
+
+# Check a running website: make check-web WEB_URL=http://localhost:8081. It prices one listing for real.
+check-web:
+	sh web/nginx/proxy_test.sh $(WEB_URL)
+
+build-web-cloud:
+	docker build --platform linux/amd64 -t $(GAR_WEB_IMAGE):prod web/
+
+push-web:
+	docker push $(GAR_WEB_IMAGE):prod
+
+# Deploy the API first: the website says the AI provider doesn't keep the host's details, which is
+# true only of an API that asks for zero retention. This looks up the API's URL and deploys only the website.
+deploy-web:
+	@api_url=$$(gcloud run services describe $(CLOUD_RUN_SERVICE) --project $(GCP_PROJECT) \
+		--region $(GCP_REGION) --format='value(status.url)'); \
+	test -n "$$api_url" || { echo "could not read the URL of $(CLOUD_RUN_SERVICE)"; exit 1; }; \
+	echo "deploying $(WEB_SERVICE), forwarding /api to $$api_url"; \
+	gcloud run deploy $(WEB_SERVICE) --image $(GAR_WEB_IMAGE):prod \
+		--project $(GCP_PROJECT) --region $(GCP_REGION) --allow-unauthenticated \
+		--memory 256Mi --max-instances 2 --set-env-vars API_URL=$$api_url

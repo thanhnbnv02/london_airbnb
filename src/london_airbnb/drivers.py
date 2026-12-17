@@ -145,7 +145,7 @@ def compare_rate(
     else:
         baseline_log_rate = base
 
-    by_driver = effects.groupby(_find_driver).sum()
+    by_driver = effects.groupby(find_driver).sum()
     row = listing.iloc[0]
     can_name = [
         name != STAY
@@ -202,7 +202,7 @@ def compare_rate(
     )
 
 
-def _find_driver(feature_name: str) -> str:
+def find_driver(feature_name: str) -> str:
     """Return the driver a preprocessed feature belongs to.
 
     For example ``numeric__latitude`` -> ``location``, and

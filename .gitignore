@@ -9,6 +9,11 @@ tests/
 *.egg-info
 *ipynb
 
+# Website packages, and its tests, which stay local like tests/
+node_modules/
+*.test.ts
+web/src/__fixtures__/
+
 # Virtual environments
 .venv
 uv.lock

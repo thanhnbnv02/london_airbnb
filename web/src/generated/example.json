@@ -1,0 +1,184 @@
+{
+ "listing": {
+  "postcode": "SW2 5BZ",
+  "room_type": "Entire home/apt",
+  "property_group": "rental_unit",
+  "accommodates": 2,
+  "bedrooms": 1,
+  "beds": 1,
+  "bathrooms": 1.0,
+  "bathroom_shared": false,
+  "host_listings_count": 1,
+  "amenities": [
+   "tv",
+   "hair_dryer",
+   "iron",
+   "dishes_and_silverware",
+   "hot_water_kettle",
+   "microwave",
+   "dedicated_workspace",
+   "dining_table",
+   "wine_glasses",
+   "dishwasher",
+   "patio_or_balcony"
+  ]
+ },
+ "rates": {
+  "weekday": {
+   "rate": 151,
+   "low": 105,
+   "high": 222
+  },
+  "weekend": {
+   "rate": 156,
+   "low": 108,
+   "high": 229
+  },
+  "is_low_confidence": false,
+  "low_confidence_reason": null,
+  "n_comparables": 8,
+  "comparables": [
+   {
+    "airbnb_price": 180,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 2 nights, weekday check-in, booked 47 days ahead",
+    "distance_m": 100,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 2,
+    "accommodates": 4
+   },
+   {
+    "airbnb_price": 147,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 3 nights, weekday check-in, booked 23 days ahead",
+    "distance_m": 100,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 0,
+    "accommodates": 2
+   },
+   {
+    "airbnb_price": 165,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 7 nights, weekday check-in, booked 80 days ahead",
+    "distance_m": 150,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 2,
+    "accommodates": 4
+   },
+   {
+    "airbnb_price": 143,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 5 nights, weekday check-in, booked 92 days ahead",
+    "distance_m": 150,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 2,
+    "accommodates": 4
+   },
+   {
+    "airbnb_price": 191,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 5 nights, weekday check-in, booked 30 days ahead",
+    "distance_m": 150,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 2,
+    "accommodates": 4
+   },
+   {
+    "airbnb_price": 179,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 3 nights, weekday check-in, booked 8 days ahead",
+    "distance_m": 250,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 2,
+    "accommodates": 4
+   },
+   {
+    "airbnb_price": 210,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 2 nights, weekday check-in, booked 2 days ahead",
+    "distance_m": 250,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 1,
+    "accommodates": 4
+   },
+   {
+    "airbnb_price": 186,
+    "airbnb_price_note": "Airbnb's price in September 2026 for 14 nights, weekend check-in, booked 104 days ahead",
+    "distance_m": 250,
+    "room_type": "Entire home/apt",
+    "property_group": "rental_unit",
+    "bedrooms": 2,
+    "accommodates": 4
+   }
+  ],
+  "comparison": {
+   "baseline": "comparables",
+   "baseline_rate": 187,
+   "gap_pct": -19,
+   "drivers": [
+    {
+     "name": "accommodates",
+     "description": "sleeping 2 guests",
+     "comparison": "the comparables sleep 2 to 4",
+     "effect_pct": -13,
+     "is_unticked_amenity": false,
+     "is_in_text": true
+    },
+    {
+     "name": "bedrooms",
+     "description": "having 1 bedroom",
+     "comparison": "the comparables have 0 to 2",
+     "effect_pct": -11,
+     "is_unticked_amenity": false,
+     "is_in_text": true
+    },
+    {
+     "name": "dishwasher",
+     "description": "having a dishwasher",
+     "comparison": "5 of the 8 comparables list it",
+     "effect_pct": 6,
+     "is_unticked_amenity": false,
+     "is_in_text": true
+    },
+    {
+     "name": "patio_or_balcony",
+     "description": "having a patio or balcony",
+     "comparison": "3 of the 8 comparables list it",
+     "effect_pct": 4,
+     "is_unticked_amenity": false,
+     "is_in_text": false
+    }
+   ],
+   "other_details_pct": -4,
+   "text_other_details_pct": -1
+  },
+  "borough": "Lambeth",
+  "model_version": "lightgbm@02a7ef9d"
+ },
+ "effects": [
+  {
+   "description": "sleeping 2 guests",
+   "effect_pct": -13,
+   "listing_pct": -6.5,
+   "comparables_pct": 7.5
+  },
+  {
+   "description": "having 1 bedroom",
+   "effect_pct": -11,
+   "listing_pct": -8.8,
+   "comparables_pct": 2.9
+  },
+  {
+   "description": "having a dishwasher",
+   "effect_pct": 6,
+   "listing_pct": 7.7,
+   "comparables_pct": 1.8
+  },
+  {
+   "description": "having a patio or balcony",
+   "effect_pct": 4,
+   "listing_pct": 4.2,
+   "comparables_pct": 0.6
+  }
+ ]
+}
