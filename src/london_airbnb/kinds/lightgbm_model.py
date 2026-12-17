@@ -6,7 +6,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from london_airbnb.kinds.base import LogPriceModel
+from london_airbnb.kinds.base import BASE_COLUMN, LogPriceModel
 
 # Serving installs no tuning library, so optuna is imported for type hints only.
 if TYPE_CHECKING:
@@ -67,3 +67,11 @@ class LightGBMModel(LogPriceModel):
             self.params["n_estimators"] = self.regressor.best_iteration_
         else:
             self.regressor.fit(features, log_price)
+
+    def contributions(self, table: pd.DataFrame) -> pd.DataFrame:
+        """Return LightGBM's built-in TreeSHAP values, which equal ``shap.TreeExplainer``'s."""
+        return pd.DataFrame(
+            self.regressor.predict(self.transform(table), pred_contrib=True),
+            index=table.index,
+            columns=[*self.preprocessor.get_feature_names_out(), BASE_COLUMN],
+        )

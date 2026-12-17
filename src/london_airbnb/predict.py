@@ -1,5 +1,6 @@
 """Price a Prospective Host's Listing: a weekday and a weekend Market Rate, each with its Market Range.
 
+The evidence for the rate comes with it: the Price Drivers and the Comparable Listings.
 :func:`load_served_model` reads the saved files once, and :func:`predict` prices one listing.
 """
 
@@ -14,7 +15,8 @@ import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from london_airbnb.cleaning import POPULATION_ROOM_TYPES
-from london_airbnb.comparables import REQUIRED_COLUMNS, find_comparables
+from london_airbnb.comparables import MIN_COMPARABLES, find_comparables
+from london_airbnb.drivers import RateComparison, compare_rate
 from london_airbnb.features import (
     AMENITY_PREFIX,
     CHARING_CROSS_LAT_LON,
@@ -23,7 +25,7 @@ from london_airbnb.features import (
     PROPERTY_GROUPS,
     haversine_km,
 )
-from london_airbnb.form import FORM_AMENITIES
+from london_airbnb.form import FORM_AMENITIES, apply_form
 from london_airbnb.geocoding import Location, geocode_postcode
 from london_airbnb.kinds.base import (
     CARD_FILE,
@@ -33,6 +35,7 @@ from london_airbnb.kinds.base import (
     load_model,
 )
 from london_airbnb.market_range import (
+    LOW_CONFIDENCE_BEDROOMS,
     RANGES_FILE,
     assign_range_group,
     compute_ranges,
@@ -45,6 +48,9 @@ AMENITY_NAMES = tuple(column.removeprefix(AMENITY_PREFIX) for column in FORM_AME
 PROPERTY_GROUP_NAMES = (*dict.fromkeys(PROPERTY_GROUPS.values()), OTHER_PROPERTY_GROUP)
 # Real ids are positive, so a new listing never matches a listing or host in the market.
 NEW_LISTING_ID = -1
+# When data/raw/listings.csv.gz was scraped (18 to 23 September 2026).
+PRICE_MONTH = "September 2026"
+DISTANCE_STEP_M = 50
 
 
 class ListingInput(BaseModel):
@@ -84,15 +90,38 @@ class StayRate(BaseModel):
     high: int = Field(description="About 1 in 10 similar listings ask more than this.")
 
 
+class ComparableListing(BaseModel):
+    """One Comparable Listing as evidence: facts from Airbnb, with nothing that identifies it (D44)."""
+
+    airbnb_price: int = Field(
+        description="The nightly price Airbnb returned for this stay. Not our estimate."
+    )
+    airbnb_price_note: str = Field(
+        description="Where the price comes from and which stay it is for. Show it with the price."
+    )
+    distance_m: int = Field(
+        description="Rounded to 50 m: Airbnb's map points are not exact."
+    )
+    room_type: str
+    property_group: str
+    bedrooms: int
+    accommodates: int
+
+
 class ListingRates(BaseModel):
-    """The priced listing."""
+    """The priced listing and the evidence for its rate."""
 
     weekday: StayRate
     weekend: StayRate
     is_low_confidence: bool = Field(
         description="Fewer than 5 Comparable Listings, or 6+ bedrooms."
     )
+    low_confidence_reason: str | None
     n_comparables: int = Field(description="Comparable Listings found, at most 8.")
+    comparables: list[ComparableListing] = Field(description="Nearest first.")
+    comparison: RateComparison = Field(
+        description="What sets the weekday rate apart from the comparables' modelled rates."
+    )
     borough: str
     model_version: str
 
@@ -105,7 +134,7 @@ class ServedModel:
     version: str
     multipliers: dict[str, list[float]]
     market: pd.DataFrame
-    """Every listing a new one can be compared with."""
+    """Every listing a new one can be compared with: its price, stay and model features."""
 
 
 def load_served_model(
@@ -136,7 +165,7 @@ def load_served_model(
         model=load_model(model_dir),
         version=version,
         multipliers=ranges["multipliers"],
-        market=table[REQUIRED_COLUMNS],
+        market=apply_form(table).drop(columns="label_unverified"),
     )
 
 
@@ -154,11 +183,12 @@ def rate_listing(
     if location.borough not in set(served.market["borough"]):
         raise ValueError(f"the model has no borough called {location.borough!r}")
     row = _build_row(listing, location)
-    stays = pd.concat(
-        [set_reference_stay(row, is_weekend=is_weekend) for is_weekend in (False, True)]
+    weekday_row, weekend_row = (
+        set_reference_stay(row, is_weekend=is_weekend) for is_weekend in (False, True)
     )
-    rates = served.model.predict(stays)
-    n_comparables = len(find_comparables(row, served.market)[0])
+    rates = served.model.predict(pd.concat([weekday_row, weekend_row]))
+    comparables = served.market.iloc[find_comparables(row, served.market)[0]]
+    n_comparables = len(comparables)
     is_low = bool(is_low_confidence(n_comparables, listing.bedrooms))
     ranges = compute_ranges(
         rates, assign_range_group(rates, is_low), served.multipliers
@@ -171,9 +201,71 @@ def rate_listing(
         weekday=weekday,
         weekend=weekend,
         is_low_confidence=is_low,
+        low_confidence_reason=_explain_low_confidence(n_comparables, listing.bedrooms),
         n_comparables=n_comparables,
+        comparables=_describe_comparables(comparables, location),
+        comparison=compare_rate(
+            weekday_row,
+            set_reference_stay(comparables, is_weekend=False),
+            served.model.contributions,
+        ),
         borough=location.borough,
         model_version=served.version,
+    )
+
+
+def _explain_low_confidence(n_comparables: int, bedrooms: int) -> str | None:
+    """Return why the rate is Low Confidence, or None when it isn't (D33)."""
+    if n_comparables == 0:
+        return "We found no comparable listings"
+    if n_comparables < MIN_COMPARABLES:
+        noun = "listing" if n_comparables == 1 else "listings"
+        return f"We found only {n_comparables} comparable {noun}"
+    if bedrooms >= LOW_CONFIDENCE_BEDROOMS:
+        return (
+            f"Our estimates are less reliable for homes with {LOW_CONFIDENCE_BEDROOMS} "
+            "or more bedrooms"
+        )
+    return None
+
+
+def _describe_comparables(
+    comparables: pd.DataFrame, location: Location
+) -> list[ComparableListing]:
+    """Return the Comparable Listings as evidence, in their order."""
+    distances_m = 1000 * haversine_km(
+        comparables["latitude"].to_numpy(float),
+        comparables["longitude"].to_numpy(float),
+        location.latitude,
+        location.longitude,
+    )
+    return [
+        ComparableListing(
+            airbnb_price=round(row.price),
+            airbnb_price_note=_describe_quote(
+                int(row.quote_nights), bool(row.is_weekend_checkin), int(row.lead_days)
+            ),
+            distance_m=DISTANCE_STEP_M * round(distance_m / DISTANCE_STEP_M),
+            room_type=row.room_type,
+            property_group=row.property_group,
+            bedrooms=int(row.bedrooms),
+            accommodates=int(row.accommodates),
+        )
+        for row, distance_m in zip(comparables.itertuples(), distances_m)
+    ]
+
+
+def _describe_quote(nights: int, is_weekend: bool, lead_days: int) -> str:
+    """Return the source of a Price Quote and the stay it was for (D43)."""
+    nights_text = f"{nights} night" + ("" if nights == 1 else "s")
+    checkin = "weekend" if is_weekend else "weekday"
+    if lead_days <= 0:
+        booked = "the same day"
+    else:
+        booked = f"{lead_days} day{'' if lead_days == 1 else 's'} ahead"
+    return (
+        f"Airbnb's price in {PRICE_MONTH} for {nights_text}, "
+        f"{checkin} check-in, booked {booked}"
     )
 
 

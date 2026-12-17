@@ -207,7 +207,7 @@ def render_report(
     sections = [
         "# Model comparison results",
         f"Out-of-fold scores on {n_rows:,} verified dev listings. The holdout plays no part in this comparison.",
-        _to_markdown(main),
+        to_markdown(main),
         "*Added after the results were known, to describe the typical error in pounds "
         "next to the average one. It played no part in choosing the winner.",
         verdict,
@@ -224,11 +224,12 @@ def render_report(
         ]
     for title, frame in supporting.items():
         rounded = frame.loc[scores.index].map("{:.1f}".format)
-        sections += [f"## {title}", _to_markdown(rounded)]
+        sections += [f"## {title}", to_markdown(rounded)]
     return "\n\n".join(sections) + "\n"
 
 
-def _to_markdown(frame: pd.DataFrame) -> str:
+def to_markdown(frame: pd.DataFrame) -> str:
+    """Return ``frame`` as a Markdown table, with its index as the first column."""
     rows = [["Model", *frame.columns], ["---"] * (len(frame.columns) + 1)]
     rows += [[kind, *values] for kind, values in zip(frame.index, frame.to_numpy())]
     return "\n".join("| " + " | ".join(map(str, row)) + " |" for row in rows)

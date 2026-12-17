@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 MODELS_DIR = Path("models")
 MODEL_FILE = "model.joblib"
 CARD_FILE = "card.json"
+BASE_COLUMN = "base"
 
 
 class PriceModel(ABC):
@@ -48,6 +49,15 @@ class PriceModel(ABC):
     @abstractmethod
     def predict(self, table: pd.DataFrame) -> np.ndarray:
         """Return the predicted nightly price in pounds for each row."""
+
+    def contributions(self, table: pd.DataFrame) -> pd.DataFrame:
+        """Return what each input adds to each row's predicted log(price), on ``table``'s index.
+
+        There is one column per preprocessed feature (``<block>__<name>``) and a
+        ``BASE_COLUMN`` with the average listing's log(price). A row sums to its
+        predicted log(price).
+        """
+        raise NotImplementedError(f"{type(self).__name__} cannot explain its rates")
 
     def save(self, model_dir: Path) -> None:
         """Write the fitted model into ``model_dir``."""
